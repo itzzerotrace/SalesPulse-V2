@@ -4,11 +4,19 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 import { getUserContext } from "@/lib/auth/userContext";
 import { getRegionalTeamData } from "@/lib/services/regionalTeam";
 
+const wholeDollars = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
+
 function EmployeeCard({
   employee,
 }: {
   employee: any;
 }) {
+  const manager = isTrackedManager(employee.designation);
+
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-purple-300 hover:bg-purple-50">
       <div className="flex items-start justify-between gap-3">
@@ -49,10 +57,17 @@ function EmployeeCard({
         {employee.employeeType ===
           "tracked" && (
           <span className="rounded-full bg-purple-100 px-3 py-1.5 text-purple-700">
-            {isTrackedManager(employee.designation) ? "Manager" : "Tracked Employee"}
+            {manager ? "Manager" : "Tracked Employee"}
           </span>
         )}
       </div>
+
+      {manager && employee.stats && (
+        <p className="mt-3 text-sm font-bold text-slate-700">
+          {wholeDollars.format(Number(employee.stats.gp ?? 0))} MTD GP
+          {" · "}{Number(employee.stats.voice ?? 0).toLocaleString("en-US")} Voice
+        </p>
+      )}
     </div>
   );
 }

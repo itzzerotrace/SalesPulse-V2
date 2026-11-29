@@ -1,5 +1,7 @@
 import DashboardLayout from "@/components/layout/DashboardLayout";
 
+import { isTrackedManager, trackedTeamDesignations } from "@/lib/services/trackedDesignations";
+
 import { createClient } from "@/lib/supabase/server";
 
 import {
@@ -149,11 +151,13 @@ function RankingRow({
   rank,
   name,
   store,
+  manager,
   score,
 }: {
   rank: number;
   name: string;
   store: string;
+  manager: boolean;
   score: number;
 }) {
   return (
@@ -168,7 +172,7 @@ function RankingRow({
         </p>
 
         <p className="text-sm font-bold text-slate-500">
-          {store}
+          {store}{manager && " · Manager"}
         </p>
       </div>
 
@@ -194,12 +198,11 @@ export default async function LeaderboardPage() {
   const { monthName, year, monthStart } = getMonthInfo(today);
 
   // Rankings are district-wide and do not depend on the selected store.
-  // Only active Mobile Experts (ME) are included.
   const [employeesResult, storesResult] = await Promise.all([
     supabase.from("tracked_employees")
-      .select("id,full_name,store_id")
+      .select("id,full_name,store_id,designation")
       .eq("status", "active")
-      .eq("designation", "ME")
+      .in("designation", trackedTeamDesignations)
       .order("full_name"),
     supabase.from("stores").select("id,name"),
   ]);
@@ -244,6 +247,7 @@ export default async function LeaderboardPage() {
     id: employee.id,
     name: employee.full_name || "Team Member",
     store: normalizeStoreName(storeNames.get(employee.store_id) || "Unknown Store"),
+    manager: isTrackedManager(employee.designation),
     score: calculateScore(statsMap.get(employee.id) || {}, goalMap.get(employee.id) || {}),
   })).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 
@@ -252,16 +256,16 @@ export default async function LeaderboardPage() {
       <div className="space-y-6 sm:space-y-8">
         <div>
           <p className="text-xs font-black uppercase tracking-wider text-purple-600">Employee Rankings</p>
-          <h1 className="mt-1 text-3xl font-black text-slate-900 sm:text-4xl">All ME Rankings</h1>
-          <p className="mt-2 text-sm font-semibold text-slate-500">All active Mobile Experts · Ranked highest to lowest by MTD goal score</p>
+          <h1 className="mt-1 text-3xl font-black text-slate-900 sm:text-4xl">Team Rankings</h1>
+          <p className="mt-2 text-sm font-semibold text-slate-500">Active Mobile Experts and managers · Ranked by MTD goal score</p>
         </div>
         <section className="space-y-3">
           {rankings.length ? rankings.map((employee, index) => (
             <RankingRow key={employee.id} rank={index + 1} name={employee.name}
-              store={employee.store} score={employee.score} />
+              store={employee.store} manager={employee.manager} score={employee.score} />
           )) : (
             <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center">
-              <p className="font-black text-slate-900">No active Mobile Experts found.</p>
+              <p className="font-black text-slate-900">No active team members found.</p>
             </div>
           )}
         </section>

@@ -90,6 +90,10 @@ export default function MobileMenu({
     });
   }
 
+  if (role === "regional_manager") {
+    links.push({ title: "All Employees", href: "/all-employees", icon: BarChart3 });
+  }
+
   links.push(
     {
       title: "Goals",

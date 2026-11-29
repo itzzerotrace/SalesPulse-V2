@@ -1,3 +1,4 @@
+import { getRegionalStoreIds } from "@/lib/services/regionalTeam";
 import { isTrackedManager, trackedTeamDesignations } from "@/lib/services/trackedDesignations";
 import {
   CircleDollarSign,
@@ -206,8 +207,8 @@ export default async function TeamOverviewPage() {
   const context =
     await getUserContext();
 
-  const activeStore =
-    await getActiveStore();
+  const isRegionalManager = context?.profile?.role === "regional_manager";
+  const activeStore = isRegionalManager ? null : await getActiveStore();
 
   const today =
     getCaliforniaDate();
@@ -221,10 +222,9 @@ export default async function TeamOverviewPage() {
    * ======================================================
    */
 
-  const storeIds: string[] =
-    activeStore?.id
-      ? [activeStore.id]
-      : [];
+  const storeIds = isRegionalManager
+    ? await getRegionalStoreIds()
+    : activeStore?.id ? [activeStore.id] : [];
 
   if (
     storeIds.length === 0
@@ -242,7 +242,9 @@ export default async function TeamOverviewPage() {
           </h1>
 
           <p className="mt-2 text-slate-500">
-            Select a store to view team performance.
+            {isRegionalManager
+              ? "No stores are assigned to your district."
+              : "Select a store to view team performance."}
           </p>
         </div>
       </DashboardLayout>
@@ -922,11 +924,9 @@ export default async function TeamOverviewPage() {
         scoredTeam.length
       : 0;
 
-  const pageStoreLabel =
-    normalizeStoreName(
-      activeStore?.name ||
-        "Selected Store"
-    );
+  const pageStoreLabel = isRegionalManager
+    ? "District Team"
+    : normalizeStoreName(activeStore?.name || "Selected Store");
 
   /*
    * ======================================================
@@ -1074,7 +1074,7 @@ export default async function TeamOverviewPage() {
                           
 
                           <p className="mt-1 text-xs font-bold text-slate-400">
-                            Overall progress across active goals
+                            {employee.storeName}
                           </p>
                         </div>
                       </div>
