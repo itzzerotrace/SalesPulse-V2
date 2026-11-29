@@ -1,3 +1,4 @@
+import { trackedTeamDesignations } from "@/lib/services/trackedDesignations";
 import { createClient } from "@/lib/supabase/server";
 import { getUserContext } from "@/lib/auth/userContext";
 
@@ -407,7 +408,7 @@ export async function getRegionalTeamData() {
     )
     .in(
       "designation",
-      ["ME", "RSM", "Interim RSM"]
+      trackedTeamDesignations
     )
     .order(
       "full_name"

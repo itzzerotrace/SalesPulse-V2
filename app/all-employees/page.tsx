@@ -1,3 +1,4 @@
+import { isTrackedManager } from "@/lib/services/trackedDesignations";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 
 import { getUserContext } from "@/lib/auth/userContext";
@@ -48,7 +49,7 @@ function EmployeeCard({
         {employee.employeeType ===
           "tracked" && (
           <span className="rounded-full bg-purple-100 px-3 py-1.5 text-purple-700">
-            Tracked Employee
+            {isTrackedManager(employee.designation) ? "Manager" : "Tracked Employee"}
           </span>
         )}
       </div>

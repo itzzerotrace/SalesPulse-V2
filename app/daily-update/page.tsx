@@ -1,3 +1,4 @@
+import { trackedTeamDesignations } from "@/lib/services/trackedDesignations";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import DailyUpdateForm from "@/components/progress/DailyUpdateForm";
 
@@ -147,7 +148,7 @@ export default async function DailyUpdatePage() {
       )
       .in(
         "designation",
-        ["ME", "RSM", "Interim RSM"]
+        trackedTeamDesignations
       )
       .order("full_name"),
 

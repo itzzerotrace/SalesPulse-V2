@@ -1,3 +1,4 @@
+import { trackedTeamDesignations } from "@/lib/services/trackedDesignations";
 import { createClient } from "@/lib/supabase/server";
 import { getActiveStore } from "@/lib/stores/activeStore";
 import {
@@ -40,7 +41,7 @@ export async function getTeamGoalProgress() {
     `)
     .in("store_id", storeIds)
     .eq("status", "active")
-    .in("designation", ["ME", "RSM", "Interim RSM"])
+    .in("designation", trackedTeamDesignations)
     .order("full_name");
 
   if (trackedError) {

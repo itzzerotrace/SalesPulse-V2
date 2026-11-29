@@ -1,3 +1,4 @@
+import { isTrackedManager, trackedTeamDesignations } from "@/lib/services/trackedDesignations";
 import Link from "next/link";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
@@ -42,7 +43,7 @@ function EmployeeCard({
         {employee.employeeType ===
           "tracked" && (
           <span className="rounded-full bg-purple-100 px-3 py-1.5 text-purple-700">
-            Tracked Employee
+            {isTrackedManager(employee.designation) ? "Manager" : "Tracked Employee"}
           </span>
         )}
       </div>
@@ -168,7 +169,7 @@ export default async function TeamPage() {
         )
         .in(
           "designation",
-          ["ME", "RSM", "Interim RSM"]
+          trackedTeamDesignations
         )
         .order(
           "full_name"

@@ -1,3 +1,4 @@
+import { isTrackedManager, trackedTeamDesignations } from "@/lib/services/trackedDesignations";
 import {
   CircleDollarSign,
   Gauge,
@@ -387,9 +388,9 @@ export default async function TeamOverviewPage() {
         "status",
         "active"
       )
-      .eq(
+      .in(
         "designation",
-        "ME"
+        trackedTeamDesignations
       )
       .order(
         "full_name"
@@ -743,6 +744,8 @@ export default async function TeamOverviewPage() {
       employeeType:
         "tracked",
 
+      designation: employee.designation,
+
       name:
         employee.full_name ||
         "Employee",
@@ -1048,6 +1051,12 @@ export default async function TeamOverviewPage() {
                                 employee.name
                               }
                             </h2>
+
+                            {isTrackedManager(employee.designation) && (
+                              <span className="rounded-full bg-purple-100 px-2.5 py-1 text-[9px] font-black uppercase tracking-wide text-purple-700">
+                                Manager
+                              </span>
+                            )}
 
                             <span
                               className={`rounded-full px-2.5 py-1 text-[9px] font-black uppercase tracking-wide ${
