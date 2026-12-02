@@ -83,6 +83,10 @@ function numericValue(
     : 0;
 }
 
+function roundDollars(value: number) {
+  return Math.sign(value) * Math.round(Math.abs(value));
+}
+
 function formatValue(
   value: number,
   type: string
@@ -611,19 +615,8 @@ const storeAverage =
                           readOnly={readOnly}
                           aria-readonly={readOnly}
                           min="0"
-                          step={
-                            metric.type ===
-                            "money"
-                              ? "0.01"
-                              : "1"
-                          }
-                          value={
-                            storeStats[
-                              metric
-                                .key
-                            ] ??
-                            0
-                          }
+                          step={metric.type === "money" && metric.key !== "gp" ? "0.01" : "1"}
+                          value={metric.key === "gp" ? roundDollars(current) : current}
                           onChange={(
                             event
                           ) =>
@@ -645,19 +638,8 @@ const storeAverage =
                           readOnly={readOnly}
                           aria-readonly={readOnly}
                           min="0"
-                          step={
-                            metric.type ===
-                            "money"
-                              ? "0.01"
-                              : "1"
-                          }
-                          value={
-                            storeGoals[
-                              metric
-                                .goalKey
-                            ] ??
-                            0
-                          }
+                          step={metric.type === "money" && metric.key !== "gp" ? "0.01" : "1"}
+                          value={metric.key === "gp" ? roundDollars(goal) : goal}
                           onChange={(
                             event
                           ) =>
@@ -875,22 +857,8 @@ const storeAverage =
                           readOnly={readOnly}
                           aria-readonly={readOnly}
                             min="0"
-                            step={
-                              metric.type ===
-                              "money"
-                                ? "0.01"
-                                : "1"
-                            }
-                            value={
-                              employeeStats[
-                                employee
-                                  .id
-                              ]?.[
-                                metric
-                                  .key
-                              ] ??
-                              0
-                            }
+                            step={metric.type === "money" && metric.key !== "gp" ? "0.01" : "1"}
+                            value={metric.key === "gp" ? roundDollars(current) : current}
                             onChange={(
                               event
                             ) =>
@@ -918,7 +886,7 @@ const storeAverage =
                             <span className="text-white">
                               Goal{" "}
                               {formatValue(
-                                goal,
+                                metric.key === "gp" ? roundDollars(goal) : goal,
                                 metric.type
                               )}
                             </span>
