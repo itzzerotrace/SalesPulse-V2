@@ -5,7 +5,8 @@
   "district": "Jason Thandi",
   "stores_updated": 17,
   "active_employees": 55,
-  "district_gp": 152022.40,
+  "district_gp": 152022.4,
   "district_voice": 1074,
-  "source": "DOTS Analytics MTD Sales Report via Muse daily SalesPulse update (test run)"
+  "source": "DOTS Analytics MTD Sales Report via Muse daily SalesPulse update (test run)",
+  "deploy_key_verified": "2026-12-20T23:39:00-08:00"
 }
