@@ -527,11 +527,6 @@ const storeAverage =
 
             </div>
           </div>
-
-          <p className="max-w-lg text-sm font-medium text-slate-500">
-            Review the MTD snapshot
-            each morning. Review your current month-to-date progress and remaining targets.
-          </p>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
