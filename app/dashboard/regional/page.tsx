@@ -24,12 +24,6 @@ import {
   getRegionalGoalProgress,
 } from "@/lib/services/regionalGoals";
 
-function bandText(pct: number) {
-  if (pct >= 125) return "text-green-400";
-  if (pct >= 100) return "text-yellow-300";
-  return "text-red-400";
-}
-
 export default async function RegionalDashboard() {
   const [
     team,
@@ -178,8 +172,8 @@ export default async function RegionalDashboard() {
 </div>
 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
 <div className="rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4 backdrop-blur-xl"><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200/65">Active stores</p><p className="mt-2 text-3xl font-black tracking-tight text-white">{overview.stores}</p></div>
-<div className="rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4 backdrop-blur-xl"><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200/65">Avg. to goal</p><p className={`mt-2 text-3xl font-black tracking-tight ${bandText(averageStoreScore)}`}>{averageStoreScore.toFixed(1)}%</p></div>
-<div className="col-span-2 rounded-2xl border border-violet-300/25 bg-gradient-to-br from-violet-600/25 to-fuchsia-600/10 px-5 py-4 backdrop-blur-xl sm:col-span-1"><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200/65">Leading store</p><p className="mt-2 truncate text-lg font-black text-white">{topFiveStores[0]?.store || "—"}</p><p className={`mt-1 text-xs font-bold ${topFiveStores.length ? bandText(topFiveStores[0].overallScore) : "text-violet-200"}`}>{topFiveStores.length ? topFiveStores[0].overallScore.toFixed(1) + "% to goal" : "No ranking data"}</p></div>
+<div className="rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4 backdrop-blur-xl"><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200/65">Avg. to goal</p><p className="mt-2 text-3xl font-black tracking-tight text-white">{averageStoreScore.toFixed(1)}%</p></div>
+<div className="col-span-2 rounded-2xl border border-violet-300/25 bg-gradient-to-br from-violet-600/25 to-fuchsia-600/10 px-5 py-4 backdrop-blur-xl sm:col-span-1"><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200/65">Leading store</p><p className="mt-2 truncate text-lg font-black text-white">{topFiveStores[0]?.store || "—"}</p><p className="mt-1 text-xs font-bold text-violet-200">{topFiveStores.length ? topFiveStores[0].overallScore.toFixed(1) + "% to goal" : "No ranking data"}</p></div>
 </div></div></section>
 
         {/* DISTRICT STORE RANKINGS */}
@@ -256,7 +250,7 @@ export default async function RegionalDashboard() {
                     </div>
 
                     <div className="text-right">
-                      <p className={`text-lg font-black ${bandText(Number(store.overallScore || 0))}`}>
+                      <p className="text-lg font-black text-white">
                         {Number(
                           store.overallScore ||
                             0
@@ -346,7 +340,7 @@ export default async function RegionalDashboard() {
                       </div>
 
                       <div className="text-right">
-                        <p className={`text-lg font-black ${bandText(Number(store.overallScore || 0))}`}>
+                        <p className="text-lg font-black text-white">
                           {Number(
                             store.overallScore ||
                               0
@@ -398,13 +392,6 @@ export default async function RegionalDashboard() {
 
               {overview.stores} Active Stores
             </div>
-          </div>
-
-          <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 px-1 text-[11px] font-bold text-violet-200/70">
-            <span>Status (% to goal):</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-green-400" />Green 125%+</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-yellow-300" />Yellow 100–124%</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-red-400" />Red under 100%</span>
           </div>
 
           <RegionalGoalProgress />

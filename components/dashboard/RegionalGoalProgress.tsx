@@ -148,9 +148,9 @@ function getStoreAverage(
 function getGoalStatus(
   percent: number
 ) {
-  if (Math.round(percent) >= 125) {
+  if (Math.round(percent) >= 90) {
     return {
-      label: "Exceeding Goal",
+      label: "Goal Achieved",
       color: "#4ADE80",
       text:
         "text-green-400",
@@ -163,9 +163,9 @@ function getGoalStatus(
     };
   }
 
-  if (Math.round(percent) >= 100) {
+  if (Math.round(percent) >= 51) {
     return {
-      label: "At Goal",
+      label: "On the Way",
       color: "#FACC15",
       text:
         "text-yellow-300",
@@ -179,7 +179,7 @@ function getGoalStatus(
   }
 
   return {
-    label: "Below Goal",
+    label: "Needs Focus",
     color: "#F87171",
     text:
       "text-red-400",
