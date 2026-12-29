@@ -1,1 +1,12 @@
-{"active_employees": 53, "deploy_key_verified": "2026-12-20T23:39:00-08:00", "district": "Jason Thandi", "district_gp": 203098.75, "district_voice": 1496, "dots_updated_till": "2026-12-27", "run_date": "2026-12-28", "source": "DOTS Analytics MTD Sales Report via Muse daily SalesPulse update", "stores_updated": 17, "updated_at": "2026-12-28T05:15:00-08:00"}
+{
+  "active_employees": 53,
+  "deploy_key_verified": "2026-12-20T23:39:00-08:00",
+  "district": "Jason Thandi",
+  "district_gp": 198046.22,
+  "district_voice": 1553,
+  "dots_updated_till": "2026-12-28",
+  "run_date": "2026-12-29",
+  "source": "DOTS Analytics MTD Sales Report via Muse daily SalesPulse update",
+  "stores_updated": 17,
+  "updated_at": "2026-12-29T05:12:00-08:00"
+}
